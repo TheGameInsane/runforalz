@@ -17,22 +17,17 @@ const main = async () => {
 
   const app = express();
 
-  const apolloServer = new ApolloServer({ schema : await buildSchema({
-    resolvers: [AuthResolver],
-  }) });
-  await apolloServer.start();
-
-  const adminServer = new ApolloServer({
+  const apolloServer = new ApolloServer({
     schema: await buildSchema({
-      resolvers: [AdminResolver],
+      resolvers: [AuthResolver, AdminResolver],
     }),
   });
-  await adminServer.start();
+  await apolloServer.start();
 
   app.use(
     "/graphql",
     cors<cors.CorsRequest>({
-      origin: "http://localhost:5173",
+      origin: ["http://localhost:5173", "http://localhost:5174"],
       credentials: true,
     }),
     cookieParser(),
@@ -42,29 +37,13 @@ const main = async () => {
         const token = req.cookies?.token;
         const adminToken = req.cookies?.adminToken;
         const user = token ? await verifyToken(token).catch(() => null) : null;
-        const admin = adminToken ? await verifyAdminToken(adminToken).catch(() => null) : null;
+        const admin = adminToken
+          ? await verifyAdminToken(adminToken).catch(() => null)
+          : null;
         return { user, admin, res };
-      }
+      },
     }),
   );
-
-  app.use(
-    "/admin",
-    cors<cors.CorsRequest>({
-      origin: "http://localhost:5174",
-      credentials: true,
-    }),
-    cookieParser(),
-    express.json(),
-    expressMiddleware(adminServer, {
-      context: async ({ req, res }) => {
-        const adminToken = req.cookies?.adminToken;
-        const admin = adminToken ? await verifyAdminToken(adminToken).catch(() => null) : null;
-        return { admin, res };
-      }
-    }),
-  );
-
 
   app.listen(3000, () => {
     console.log("running on port 3000");

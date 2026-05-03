@@ -1,4 +1,4 @@
-import { QRCodeSVG } from "qrcode.react";
+import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
 import { useAuth } from "../context/AuthContext";
 
 export default function ProfilePage() {
@@ -57,7 +57,7 @@ export default function ProfilePage() {
             <h2 className="font-[family-name:var(--font-family-display)] text-lg font-bold text-brand-300 mb-2">Attendance QR Code</h2>
             <p className="text-gray-400 text-sm mb-6">Show this at the offline attendance center</p>
             <div className="inline-flex p-6 rounded-2xl bg-brand-500/[0.08] border border-brand-500/15 animate-[pulse-glow_3s_ease-in-out_infinite]">
-              <QRCodeSVG value={user.id} size={200} bgColor="transparent" fgColor="#e0d4ff" level="H" />
+              <QRCodeCanvas value={user.id} size={200} bgColor="transparent" fgColor="#e0d4ff" level="H" />
             </div>
             <p className="mt-4 text-xs text-gray-500">
               ID: <code className="bg-white/[0.06] px-2 py-1 rounded text-xs break-all">{user.id}</code>

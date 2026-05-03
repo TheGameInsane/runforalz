@@ -13,6 +13,7 @@
     "@apollo/client": "^4.1.9",
     "@tailwindcss/vite": "^4.2.4",
     "graphql": "^16.13.2",
+    "qr-scanner": "^1.4.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-router-dom": "^7.14.2",

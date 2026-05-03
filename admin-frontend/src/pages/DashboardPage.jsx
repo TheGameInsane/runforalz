@@ -5,12 +5,9 @@ import { ADMIN_DASHBOARD, ADMIN_LOGOUT } from "../graphql/admin.js"
 
 export default function DashboardPage({ onLogout }) {
   const navigate = useNavigate()
-  const { loading, error, data, refetch } = useQuery(ADMIN_DASHBOARD, {
-    fetchPolicy: "network-only",
-    onError: () => {
-      // do nothing here; render error text below
-    },
-  })
+  const { loading, error, data, refetch } = useQuery(ADMIN_DASHBOARD)
+
+  console.log(loading, error, data)
 
   const [adminLogout] = useMutation(ADMIN_LOGOUT)
 

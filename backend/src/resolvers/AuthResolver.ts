@@ -227,11 +227,13 @@ export class AuthResolver {
   // Verify OTP
   @Mutation(() => AuthResponse)
   async verifyOTP(
-    @Arg("otp") otp: number,
-    @Arg("email") email: string,
+    @Arg("otp", () => Number) otp: number,
+    @Arg("email", () => String) email: string,
     @Ctx() ctx: { user: User | null; res: Response },
   ): Promise<AuthResponse> {
     try {
+      console.log(otp, email)
+
       const tempRepo = AppDataSource.getRepository(TempUser);
       const verifyingUser = await tempRepo.findOne({ where: { email } });
 
@@ -241,6 +243,8 @@ export class AuthResolver {
           message: "No pending registration found for this email.",
         };
       }
+
+      console.log(verifyingUser.otp)
 
       const timeLeft = verifyingUser.otpExpiry.getTime() - Date.now()
 

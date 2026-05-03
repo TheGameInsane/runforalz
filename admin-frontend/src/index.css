@@ -262,3 +262,65 @@ input:focus {
     justify-content: flex-start;
   }
 }
+
+/* Capture flow */
+.capture-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  min-height: 72px;
+  align-items: center;
+}
+
+.capture-button {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 4px solid #4f46e5;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.capture-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.15);
+}
+
+.capture-button:active {
+  transform: scale(0.95);
+}
+
+.capture-button-ring {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #4f46e5;
+  transition: background 0.15s ease;
+}
+
+.capture-button:hover .capture-button-ring {
+  background: #4338ca;
+}
+
+.scanner-processing {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.processing-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

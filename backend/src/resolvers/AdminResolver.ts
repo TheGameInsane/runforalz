@@ -71,8 +71,8 @@ export class AdminResolver {
 
     ctx.res.cookie("adminToken", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "strict" : "none",
+      secure: false,
+      sameSite: "strict",
       maxAge: 1000 * 60 * 60 * 24,
     });
 
@@ -95,6 +95,7 @@ export class AdminResolver {
   async adminDashboard(
     @Ctx() ctx: { admin: { admin: boolean } | null },
   ): Promise<AdminDashboardResponse> {
+    console.log(ctx.admin)
     if (!ctx.admin?.admin) {
       throw new Error("Unauthorized access.");
     }
